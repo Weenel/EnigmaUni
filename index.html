@@ -123,10 +123,15 @@ footer a:hover { color: var(--tx); }
   .programs-intro { flex-direction: column; align-items: flex-start; gap: var(--s-5); }
   .area-head .badge { display: none; }
 }
-@media (max-width: 520px) {
-  .maze-fig .ms text { display: none; }
+/* En pantallas chicas el laberinto se reduce: las etiquetas crecen en el dibujo para seguir leyéndose a unos 16 px */
+@media (max-width: 980px) {
+  .maze-fig .ms text { font-size: 24px; stroke-width: 9px; }
 }
-@media (min-width: 521px) { .maze-fig figcaption { display: none; } }
+@media (max-width: 520px) {
+  .maze-fig .ms text { font-size: 30px; font-weight: 600; stroke-width: 11px; }
+  .maze-fig .ms rect { stroke-width: 4; }
+}
+.maze-fig figcaption { display: none; }
 </style>
 </head>
 <body>
@@ -523,7 +528,7 @@ const marks = mz.ms.map(k => {
   const m = g('g', { class: 'ms' }, top);
   g('rect', { x: k.px - 9, y: k.py - 9, width: 18, height: 18, rx: 2, transform: `rotate(45 ${k.px} ${k.py})` }, m);
   const right = k.px < CX;
-  const tx = g('text', { x: right ? k.px + 22 : k.px - 22, y: k.py + 6, 'text-anchor': right ? 'start' : 'end' }, m);
+  const tx = g('text', { x: right ? k.px + 22 : k.px - 22, y: k.py, dy: '0.34em', 'text-anchor': right ? 'start' : 'end' }, m);
   tx.textContent = k.t;
   return { m, at: k.at };
 });
