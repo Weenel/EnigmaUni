@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Universidad Enigma · Sistema de diseño</title>
+<meta name="claude:search" content="Sistema de diseño de Universidad Enigma: colores de la rampa de grafito con su contraste, gradientes suaves, tipografías, escala de espaciado, radios, movimiento, iconos, logotipo y componentes como botones, tarjetas de programa y el nodo cuadrado. Guía de estilo monocroma en negro y blanco, similar a una brand book o style guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400&family=Instrument+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,300..500&display=swap">
+<link rel="stylesheet" href="css/enigma.css">
+<style>
+.ds-head { padding-block: var(--s-11) var(--s-9); background: var(--g-light), var(--g-band); border-bottom: 1px solid var(--line); }
+.ds-head h1 { font-size: var(--t-h2); margin-top: var(--s-5); }
+.ds-head .lead { margin-top: var(--s-5); }
+.toc { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-top: var(--s-7); }
+.toc a { padding: 10px 12px; border-radius: 8px; color: var(--tx-2); text-decoration: none; font-size: 15px; font-weight: 500; box-shadow: inset 0 0 0 1px var(--line); }
+.toc a:hover { color: var(--tx); background: var(--c-3); }
+.ds section { padding-block: var(--s-10); border-bottom: 1px solid var(--line); }
+.ds h2 { font-size: clamp(28px, 3.2vw, 40px); }
+.ds .intro { color: var(--tx-2); margin-top: var(--s-3); max-width: 44rem; }
+.grid { display: grid; gap: var(--s-4); margin-top: var(--s-7); grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.sw { border-radius: var(--r-card); overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); background: var(--c-3); }
+.sw .chip { height: 96px; box-shadow: inset 0 -1px 0 var(--line); }
+.sw .meta { padding: var(--s-4); display: grid; gap: 2px; }
+.sw b { font-weight: 500; }
+.sw .mono { color: var(--tx-3); }
+.grad { height: 160px; border-radius: var(--r-card); box-shadow: inset 0 0 0 1px var(--line); }
+.type-row { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: var(--s-6); align-items: baseline; padding-block: var(--s-5); border-bottom: 1px solid var(--line); }
+.type-row:first-of-type { border-top: 1px solid var(--line); margin-top: var(--s-7); }
+.type-row .mono { color: var(--tx-3); }
+.space-row { display: grid; grid-template-columns: 80px 64px minmax(0, 1fr); gap: var(--s-4); align-items: center; padding-block: 6px; }
+.space-row i { display: block; height: 12px; background: var(--paper); border-radius: 2px; }
+.radius { display: flex; flex-wrap: wrap; gap: var(--s-6); margin-top: var(--s-7); }
+.radius div { width: 120px; height: 96px; background: var(--c-3); box-shadow: inset 0 0 0 1.5px var(--line-2); display: grid; place-items: end start; padding: 12px; }
+.demo { margin-top: var(--s-7); padding: var(--s-7); border-radius: var(--r-panel); background: var(--c-2); box-shadow: inset 0 0 0 1px var(--line); display: flex; flex-wrap: wrap; gap: var(--s-4); align-items: center; }
+.demo.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); align-items: stretch; }
+.icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: var(--s-3); margin-top: var(--s-7); }
+.icons div { display: grid; justify-items: center; gap: var(--s-3); padding: var(--s-5) var(--s-3); border-radius: var(--r-ctl); box-shadow: inset 0 0 0 1px var(--line); color: var(--tx-2); font-size: 13px; text-align: center; }
+.icons .ic { color: var(--tx); }
+.rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); margin-top: var(--s-7); }
+.rules ul { margin: 0; padding: var(--s-6); list-style: none; border-radius: var(--r-card); background: var(--c-3); box-shadow: inset 0 0 0 1px var(--line); display: grid; gap: var(--s-3); }
+.rules li { display: flex; gap: 12px; color: var(--tx-2); }
+.rules li::before { content: ""; width: 8px; height: 8px; margin-top: 9px; flex: none; transform: rotate(45deg); background: var(--paper); }
+.rules .no li::before { background: transparent; box-shadow: inset 0 0 0 1.5px var(--tx-3); }
+.rules li.h::before { display: none; }
+.rules h3 { margin-bottom: var(--s-2); color: var(--tx); }
+.logo-row { display: flex; flex-wrap: wrap; gap: var(--s-4); margin-top: var(--s-7); }
+.logo-row figure { margin: 0; padding: var(--s-7); border-radius: var(--r-card); background: var(--c-3); box-shadow: inset 0 0 0 1px var(--line); display: grid; gap: var(--s-4); justify-items: start; }
+.logo-row figcaption { font-size: var(--t-small); color: var(--tx-3); }
+.motion-demo { display: flex; gap: var(--s-4); align-items: center; flex-wrap: wrap; }
+.motion-demo .box { width: 56px; height: 56px; border-radius: var(--r-ctl); background: var(--paper); }
+.motion-demo .box.go { animation: rise var(--d-enter) var(--ease) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (max-width: 700px) { .type-row, .rules { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); } }
+</style>
+</head>
+<body>
+<a class="skip" href="#ds">Saltar al contenido</a>
+<header class="top scrolled">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Volver al sitio de Universidad Enigma">
+      <img class="mk" src="assets/mark.png" width="36" height="36" alt="">
+      <img class="wm" src="assets/wordmark.png" width="86" height="26" alt="Enigma Universidad">
+    </a>
+    <a class="btn btn-ghost btn-sm" href="index.html">Ver el sitio</a>
+  </div>
+</header>
+
+<div class="ds-head">
+  <div class="wrap">
+    <p class="kicker"><span class="node"></span>Sistema de diseño · versión 1.0</p>
+    <h1>Enigma: negro, blanco y una ruta que se resuelve</h1>
+    <p class="lead">Todas las páginas de Universidad Enigma usan estos tokens y componentes. Están definidos una sola vez en <span class="mono">css/enigma.css</span>.</p>
+    <nav class="toc" aria-label="Secciones del sistema">
+      <a href="#direccion">Dirección</a><a href="#color">Color</a><a href="#gradientes">Gradientes</a><a href="#tipografia">Tipografía</a><a href="#espaciado">Espaciado</a><a href="#radios">Radios</a><a href="#movimiento">Movimiento</a><a href="#iconos">Iconos</a><a href="#logotipo">Logotipo</a><a href="#componentes">Componentes</a><a href="#reglas">Reglas</a>
+    </nav>
+  </div>
+</div>
+
+<main class="ds" id="ds">
+  <section id="direccion"><div class="wrap">
+    <h2>Dirección</h2>
+    <div class="rules">
+      <ul>
+        <li><span><b>Producto.</b> Posgrado integral 100 % en línea que reúne especialidad, maestría y doctorado en 1 año 3 meses.</span></li>
+        <li><span><b>Carácter.</b> Riguroso, sereno, con algo de misterio.</span></li>
+        <li><span><b>Mundo.</b> El laberinto del logotipo: el conocimiento como un camino que se resuelve.</span></li>
+      </ul>
+      <ul>
+        <li><span><b>Momento.</b> El laberinto en rombo de la portada, que se resuelve pasando por los tres grados.</span></li>
+        <li><span><b>Firma.</b> El nodo cuadrado girado 45° de los cuadros pequeños del logotipo. Marca hitos, niveles y viñetas, y en nada más.</span></li>
+        <li><span><b>Voz.</b> Frases claras, en tuteo, sin signos de exclamación ni promesas que no se puedan comprobar.</span></li>
+      </ul>
+    </div>
+  </div></section>
+
+  <section id="color"><div class="wrap">
+    <h2>Color</h2>
+    <p class="intro">Una rampa de grafito sin tinte y un solo acento, el blanco papel. El color de la marca es el contraste entre negro y blanco, así que ninguna superficie lleva otro tono.</p>
+    <div class="grid" id="swatches"></div>
+  </div></section>
+
+  <section id="gradientes"><div class="wrap">
+    <h2>Gradientes</h2>
+    <p class="intro">Solo cambios de tono dentro del grafito, como luz que cae sobre una superficie negra. Se dibujan en CSS, nunca como imagen repetida, y nunca pasan de un color a otro.</p>
+    <div class="grid" id="grads"></div>
+  </div></section>
+
+  <section id="tipografia"><div class="wrap">
+    <h2>Tipografía</h2>
+    <p class="intro">Fraunces para titulares, en peso 340, con un tono académico, cálido y editorial. Instrument Sans para la interfaz y el texto. En las tarjetas de programa, Fraunces también en el grado, el nombre y el enlace «Pedir información». Courier Prime, una mono de máquina de escribir, solo para datos oficiales como el RVOE: se lee como un registro. En la interfaz, pesos 400 y 500. Nunca cursiva para enfatizar y siempre en tipo oración.</p>
+    <div id="types"></div>
+  </div></section>
+
+  <section id="espaciado"><div class="wrap">
+    <h2>Espaciado</h2>
+    <p class="intro">Retícula de 4 px. Dentro de un grupo el espacio es menor que entre grupos. Las secciones del sitio se separan entre 80 y 128 px.</p>
+    <div style="margin-top:var(--s-7)" id="spaces"></div>
+  </div></section>
+
+  <section id="radios"><div class="wrap">
+    <h2>Radios</h2>
+    <p class="intro">Radio anidado: el interior es igual al exterior menos el relleno, nunca menor a 4 px.</p>
+    <div class="radius" id="radii"></div>
+  </div></section>
+
+  <section id="movimiento"><div class="wrap">
+    <h2>Movimiento</h2>
+    <p class="intro">Una sola curva, <span class="mono">cubic-bezier(0.22, 1, 0.36, 1)</span>. Respuesta en 160 ms y entradas en 520 ms, con un desfase de 60 ms entre elementos. Los elementos suben 12 px y aparecen al entrar en pantalla. La barra de trimestres avanza con el scroll. Todo se detiene con <span class="mono">prefers-reduced-motion</span>.</p>
+    <div class="demo motion-demo">
+      <button class="btn btn-primary" type="button" id="play">Reproducir entrada</button>
+      <span class="box"></span><span class="box"></span><span class="box"></span>
+    </div>
+  </div></section>
+
+  <section id="iconos"><div class="wrap">
+    <h2>Iconos</h2>
+    <p class="intro">Lucide con trazo de 1.5, a 20 px en texto y a 28 px dentro de un rombo. Siempre del color del texto, sin rellenos de color ni emoji.</p>
+    <div class="icons" id="icons"></div>
+  </div></section>
+
+  <section id="logotipo"><div class="wrap">
+    <h2>Logotipo</h2>
+    <p class="intro">El logotipo original se usa tal cual, en blanco sobre la rampa oscura. El emblema sirve solo en la cabecera y en la portada de programas. El logotipo completo va en la cabecera y en el pie.</p>
+    <div class="logo-row">
+      <figure><img src="assets/mark.png" width="96" height="96" alt="Emblema de Universidad Enigma"><figcaption>Emblema · mínimo 32 px</figcaption></figure>
+      <figure><img src="assets/wordmark.png" width="230" height="70" alt="Logotipo Enigma Universidad"><figcaption>Logotipo · mínimo 22 px de alto</figcaption></figure>
+      <figure><span class="brand" style="margin:0"><img class="mk" src="assets/mark.png" width="36" height="36" alt=""><img class="wm" src="assets/wordmark.png" width="86" height="26" alt=""></span><figcaption>Combinación para la cabecera · separación de 12 px</figcaption></figure>
+    </div>
+  </div></section>
+
+  <section id="componentes"><div class="wrap">
+    <h2>Componentes</h2>
+    <p class="intro">Botones de 48 px de alto (40 px en la navegación). Solo hay un botón principal por bloque. El secundario es una superficie elevada con filete.</p>
+    <div class="demo">
+      <a class="btn btn-primary" href="#componentes">Ver programas <svg class="ic" viewBox="0 0 24 24" data-i="arrow-right"></svg></a>
+      <a class="btn btn-ghost" href="#componentes">Contáctanos</a>
+      <a class="btn btn-primary btn-sm" href="#componentes">Contáctanos</a>
+      <span class="kicker"><span class="node"></span>Kicker con nodo</span>
+      <span class="level" aria-label="Nivel 2 de 3"><span class="node"></span><span class="node"></span><span class="node off"></span></span>
+      <span class="badge"><svg class="ic ic-lg" viewBox="0 0 24 24" data-i="graduation-cap"></svg></span>
+    </div>
+    <div class="demo cards">
+      <article class="prog" style="min-height:420px">
+        <div class="art"><svg class="ill" viewBox="0 0 160 124" aria-hidden="true" data-ill="investigacion"></svg></div>
+        <div class="body">
+          <div class="meta"><span class="level" aria-hidden="true"><span class="node"></span><span class="node"></span><span class="node off"></span></span><span>Maestría</span></div>
+          <h4>Maestría en Ciencias de la Educación</h4>
+          <div class="foot"><span class="mono muted">RVOE 2024121MCE</span><a href="#componentes">Pedir información <svg class="ic" viewBox="0 0 24 24" data-i="arrow-right"></svg></a></div>
+        </div>
+      </article>
+      <div style="display:grid;gap:12px;align-content:start;color:var(--tx-2);font-size:15px">
+        <b style="color:var(--tx);font-weight:500">Tarjeta de programa</b>
+        <span>La ilustración manda: ocupa el panel superior y se dibuja trazo a trazo al entrar en pantalla. Debajo, en tamaño discreto: nivel en nodos, grado, nombre, RVOE en mono y enlace de contacto.</span>
+        <span>Ilustraciones de línea a 2.8 de trazo sobre un lienzo de 160 × 124. El trazo principal es blanco y los detalles van en gris tenue. Las piezas opacas tapan lo que queda detrás. Una por programa, recreadas de las originales.</span>
+        <span>En cada área se escalonan de 380 a 484 px de alto para leerse como una progresión de especialidad a doctorado.</span>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="reglas"><div class="wrap">
+    <h2>Reglas</h2>
+    <div class="rules">
+      <ul><li class="h"><h3>Sí</h3></li>
+        <li>Un solo acento claro por bloque: el botón principal o una cifra clave</li>
+        <li>Contraste de texto de 4.5:1 o más, y foco visible en todos los controles</li>
+        <li>Áreas táctiles de 44 px o más</li>
+        <li>Datos oficiales (RVOE, duración) tal como los publica la universidad</li>
+      </ul>
+      <ul class="no"><li class="h"><h3>No</h3></li>
+        <li>Gradientes de color, brillos, texto con degradado o neón</li>
+        <li>Emoji como iconos o mayúsculas con tracking amplio</li>
+        <li>Cifras, testimonios o reconocimientos sin fuente</li>
+        <li>Movimiento en bucle, rebotes o parallax</li>
+      </ul>
+    </div>
+  </div></section>
+</main>
+
+<footer style="border-top:1px solid var(--line);background:var(--c-0)">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-block:32px;font-size:14px;color:var(--tx-3)">
+    <span>© 2025 Universidad Enigma</span>
+    <span>Dirección visual adaptada con unslop de @heydamir (CC BY 4.0)</span>
+  </div>
+</footer>
+
+<script>
+{
+const I={"graduation-cap":"<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\" /> <path d=\"M22 10v6\" /> <path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\" />","laptop":"<path d=\"M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16\" />","clock":"<circle cx=\"12\" cy=\"12\" r=\"10\" /> <polyline points=\"12 6 12 12 16 14\" />","medal":"<path d=\"M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15\" /> <path d=\"M11 12 5.12 2.2\" /> <path d=\"m13 12 5.88-9.8\" /> <path d=\"M8 7h8\" /> <circle cx=\"12\" cy=\"17\" r=\"5\" /> <path d=\"M12 18v-2h-.5\" />","arrow-right":"<path d=\"M5 12h14\" /> <path d=\"m12 5 7 7-7 7\" />","arrow-up-right":"<path d=\"M7 7h10v10\" /> <path d=\"M7 17 17 7\" />","menu":"<line x1=\"4\" x2=\"20\" y1=\"12\" y2=\"12\" /> <line x1=\"4\" x2=\"20\" y1=\"6\" y2=\"6\" /> <line x1=\"4\" x2=\"20\" y1=\"18\" y2=\"18\" />","x":"<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />","lightbulb":"<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\" /> <path d=\"M9 18h6\" /> <path d=\"M10 22h4\" />","book-open":"<path d=\"M12 7v14\" /> <path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\" />","search":"<circle cx=\"11\" cy=\"11\" r=\"8\" /> <path d=\"m21 21-4.3-4.3\" />","globe":"<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\" /> <path d=\"M2 12h20\" />","trending-up":"<polyline points=\"22 7 13.5 15.5 8.5 10.5 2 17\" /> <polyline points=\"16 7 22 7 22 13\" />","briefcase-business":"<path d=\"M12 12h.01\" /> <path d=\"M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2\" /> <path d=\"M22 13a18.15 18.15 0 0 1-20 0\" /> <rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\" />","landmark":"<line x1=\"3\" x2=\"21\" y1=\"22\" y2=\"22\" /> <line x1=\"6\" x2=\"6\" y1=\"18\" y2=\"11\" /> <line x1=\"10\" x2=\"10\" y1=\"18\" y2=\"11\" /> <line x1=\"14\" x2=\"14\" y1=\"18\" y2=\"11\" /> <line x1=\"18\" x2=\"18\" y1=\"18\" y2=\"11\" /> <polygon points=\"12 2 20 7 4 7\" />","facebook":"<path d=\"M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z\" />","instagram":"<rect width=\"20\" height=\"20\" x=\"2\" y=\"2\" rx=\"5\" ry=\"5\" /> <path d=\"M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z\" /> <line x1=\"17.5\" x2=\"17.51\" y1=\"6.5\" y2=\"6.5\" />","message-circle":"<path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\" />","presentation":"<path d=\"M2 3h20\" /> <path d=\"M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3\" /> <path d=\"m7 21 5-5 5 5\" />","layers":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\" /> <path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\" /> <path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\" />","route":"<circle cx=\"6\" cy=\"19\" r=\"3\" /> <path d=\"M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15\" /> <circle cx=\"18\" cy=\"5\" r=\"3\" />","calendar-range":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" /> <path d=\"M16 2v4\" /> <path d=\"M3 10h18\" /> <path d=\"M8 2v4\" /> <path d=\"M17 14h-6\" /> <path d=\"M13 18H7\" /> <path d=\"M7 14h.01\" /> <path d=\"M17 18h.01\" />","users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <path d=\"M16 3.13a4 4 0 0 1 0 7.75\" />","book-marked":"<path d=\"M10 2v8l3-3 3 3V2\" /> <path d=\"M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20\" />","chart-no-axes-combined":"<path d=\"M12 16v5\" /> <path d=\"M16 14v7\" /> <path d=\"M20 10v11\" /> <path d=\"m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15\" /> <path d=\"M4 18v3\" /> <path d=\"M8 14v7\" />","compass":"<path d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\" /> <circle cx=\"12\" cy=\"12\" r=\"10\" />","rotate-ccw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /> <path d=\"M3 3v5h5\" />","lector":"<circle cx=\"12\" cy=\"5\" r=\"2.5\" /> <path d=\"M3 11.5q4.5-1.5 9 1q4.5-2.5 9-1V20q-4.5-1.5-9 1q-4.5-2.5-9-1Z\" /> <path d=\"M12 12.5V21\" />","docente":"<rect x=\"10\" y=\"3\" width=\"11\" height=\"9\" rx=\"1\" /> <path d=\"M15.5 12v3\" /> <circle cx=\"6\" cy=\"9\" r=\"2.5\" /> <path d=\"M2 21v-2a4 4 0 0 1 4-4h0a4 4 0 0 1 4 4v2\" /> <path d=\"M9 14.5l3.5-2.5\" />"};
+/* ---------- Ilustraciones de programas (recreadas de las partes 5 y 6) ---------- */
+// Engrane: contorno con dientes trapezoidales
+const gear = (cx, cy, r1, r2, n) => {
+  let d = '';
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2, s = Math.PI / n;
+    const p = [[a - s * 0.5, r1], [a - s * 0.32, r2], [a + s * 0.32, r2], [a + s * 0.5, r1], [a + s * 1.5, r1]]
+      .map(([t, r]) => [(cx + r * Math.cos(t)).toFixed(1), (cy + r * Math.sin(t)).toFixed(1)]);
+    d += (i ? 'L' : 'M') + p[0].join(' ') + p.slice(1).map(q => 'L' + q.join(' ')).join('');
+  }
+  return d + 'Z';
+};
+// m = pieza opaca (tapa lo que queda detrás), s = trazo secundario, h = trazo grueso, dash = línea punteada
+const ILL = {
+  innovacion: `
+    <path class="s" d="M22 108Q51 101 80 110Q109 101 138 108"/>
+    <path d="M80 101Q57 91 28 95V58Q57 54 80 64Q103 54 132 58V95Q103 91 80 101Z"/>
+    <path d="M80 64V101"/>
+    <path class="s" d="M38 66Q58 64 72 70M38 76Q58 74 72 80M88 70Q102 64 122 66M88 80Q102 74 122 76"/>
+    <circle class="m" cx="80" cy="34" r="17"/>
+    <path class="m" d="M72 48V60H88V48"/>
+    <path class="s" d="M73 54H87"/>
+    <path class="s" d="M73 31L80 38L87 31M80 38V48"/>
+    <path class="s" d="M80 6V11M57 13L61 17M103 13L99 17M51 34H56M104 34H109"/>`,
+  investigacion: `
+    <path class="s" d="M20 100H112"/>
+    <rect class="m" x="28" y="30" width="18" height="66" rx="3"/>
+    <rect class="m" x="50" y="20" width="18" height="76" rx="3"/>
+    <rect class="m" x="74" y="28" width="18" height="68" rx="3" transform="rotate(12 83 96)"/>
+    <path class="s" d="M37 40V54M59 30V44M59 74V84M37 80V86"/>
+    <circle class="m" cx="110" cy="68" r="21"/>
+    <path class="s" d="M98 62Q101 54 110 53"/>
+    <path class="h" d="M125 84L141 104"/>`,
+  global: `
+    <path class="dash" d="M28 70Q80 -6 132 70"/>
+    <circle class="m" cx="80" cy="24" r="12"/>
+    <ellipse cx="80" cy="24" rx="5" ry="12"/>
+    <path class="s" d="M68 24H92"/>
+    <path class="m" d="M26 54L36 59L46 54V66L36 71L26 66Z"/>
+    <path class="s" d="M36 59V71"/>
+    <path class="m" d="M112 58L124 52L136 58L124 64Z"/>
+    <path d="M118 61V67Q124 70 130 67V61"/>
+    <path class="s" d="M136 58V66"/>
+    <circle class="m" cx="80" cy="66" r="13"/>
+    <path class="m" d="M60 118V100Q60 84 80 84Q100 84 100 100V118"/>
+    <path d="M62 96L38 88M98 96L122 88"/>`,
+  direccion: `
+    <path d="M80 40V12M71 21L80 12L89 21"/>
+    <path d="M44 48V28M36 36L44 28L52 36"/>
+    <path d="M116 48V28M108 36L116 28L124 36"/>
+    <path class="m" d="${gear(80, 86, 30, 38, 10)}"/>
+    <circle cx="80" cy="86" r="20"/>
+    <circle class="s" cx="80" cy="81" r="6"/>
+    <path class="s" d="M69 98Q80 87 91 98"/>`,
+  gestion: `
+    <path d="M70 22V16Q70 12 74 12H86Q90 12 90 16V22"/>
+    <rect class="m" x="50" y="22" width="60" height="42" rx="6"/>
+    <path class="s" d="M50 40H110"/>
+    <circle class="m" cx="80" cy="40" r="4"/>
+    <circle class="m" cx="114" cy="64" r="13"/>
+    <path class="s" d="M108 64L112 68L120 60"/>
+    <path class="m" d="M32 92H52Q60 92 68 88L98 76Q106 73 109 79Q111 85 104 89L74 106Q68 109 60 109H32Z"/>
+    <path class="s" d="M62 98L80 91M84 82L100 78M88 88L103 84"/>
+    <rect class="m" x="18" y="86" width="14" height="28" rx="2"/>`,
+  liderazgo: `
+    <path class="h" d="M78 104L128 64"/>
+    <path d="M114 62L130 62L130 78"/>
+    <path class="m" d="M110 30V19Q110 13 115 13Q119 13 119 17Q119 11 124 11Q129 11 129 16Q129 12 133 12Q137 13 137 18V28Q137 33 132 33H114Q110 33 110 30Z"/>
+    <path class="s" d="M119 17V24M129 16V24M110 24H121"/>
+    <path d="M114 33V45H133V33"/>
+    <path class="m" d="${gear(118, 104, 9, 13, 8)}"/>
+    <circle class="s" cx="118" cy="104" r="4"/>
+    <circle class="m" cx="56" cy="54" r="15"/>
+    <path class="s" d="M41 52Q46 38 62 40Q71 42 71 52"/>
+    <path class="m" d="M24 118V106Q24 86 46 84H66Q88 86 88 106V118"/>
+    <path d="M50 84L56 94L62 84"/>
+    <path class="s" d="M56 94L53 110L56 114L59 110Z"/>`
+};
+// Estrella de cinco puntas para la medalla
+const star = (cx, cy, r1, r2) => Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? r2 : r1; return (i ? 'L' : 'M') + (cx + r * Math.cos(a)).toFixed(1) + ' ' + (cy + r * Math.sin(a)).toFixed(1); }).join('') + 'Z';
+// Modalidad (lienzo 120 × 90): laptop, doble palomita y medalla, recreados de la sección original
+Object.assign(ILL, {
+  aula: `
+    <rect class="m" x="26" y="12" width="68" height="46" rx="4"/>
+    <circle class="s" cx="60" cy="29" r="7"/>
+    <path class="s" d="M48 48Q60 37 72 48"/>
+    <path class="m" d="M12 64H108L101 74H19Z"/>
+    <path class="s" d="M52 64V67H68V64"/>`,
+  flexibilidad: `
+    <path d="M18 46L36 64L70 30"/>
+    <path d="M54 56L62 64L96 30"/>`,
+  nivel: `
+    <path class="m" d="M38 4H54L63 25L54 33Z"/>
+    <path class="m" d="M82 4H66L57 25L66 33Z"/>
+    <circle class="m" cx="60" cy="58" r="26"/>
+    <circle class="s" cx="60" cy="58" r="18"/>
+    <path d="${star(60, 58, 11, 5)}"/>`
+});
+const illo = (k) => `<svg class="ill" viewBox="0 0 160 124" aria-hidden="true">${ILL[k]}</svg>`;
+
+const css = getComputedStyle(document.documentElement);
+const v = (n) => css.getPropertyValue(n).trim();
+const hex = (h) => { h = h.replace('#', ''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16) / 255); };
+const lum = (h) => { const [r, g, b] = hex(h).map(c => c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return ((x + 0.05) / (y + 0.05)).toFixed(1); };
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+const SW = [
+  ['--c-0', 'Superficie profunda', 'Pie de página, menú móvil'],
+  ['--c-1', 'Fondo', 'Página'],
+  ['--c-2', 'Banda', 'Secciones alternas'],
+  ['--c-3', 'Tarjeta', 'Tarjetas, botón secundario'],
+  ['--c-4', 'Elevado', 'Hover, pista de progreso'],
+  ['--tx', 'Texto principal', 'Titulares y cuerpo'],
+  ['--tx-2', 'Texto secundario', 'Párrafos de apoyo'],
+  ['--tx-3', 'Texto tenue', 'Meta, RVOE, pies'],
+  ['--paper', 'Acento · papel', 'Botón principal, nodos, ruta']
+];
+document.getElementById('swatches').innerHTML = SW.map(([t, n, u]) => {
+  const h = v(t), c = t.startsWith('--c') ? `${ratio(v('--tx'), h)}:1 con texto` : `${ratio(h, v('--c-1'))}:1 sobre fondo`;
+  return `<div class="sw"><div class="chip" style="background:var(${t})"></div><div class="meta"><b>${n}</b><span class="mono">${t} · ${esc(h)}</span><span class="mono">${c}</span><span style="font-size:14px;color:var(--tx-2)">${u}</span></div></div>`;
+}).join('') + `<div class="sw"><div class="chip" style="background:var(--c-1);box-shadow:inset 0 0 0 1px var(--line),inset 0 0 0 12px var(--c-1),inset 0 0 0 13px var(--line-2)"></div><div class="meta"><b>Filetes</b><span class="mono">--line · 9 %</span><span class="mono">--line-2 · 18 %</span><span style="font-size:14px;color:var(--tx-2)">Bordes y divisiones</span></div></div>`;
+
+document.getElementById('grads').innerHTML = [['--g-band', 'Banda', 'Fondo de secciones'], ['--g-light', 'Luz', 'Luz cenital sobre la banda'], ['--g-card', 'Tarjeta', 'Relieve sutil de tarjetas']]
+  .map(([t, n, u]) => `<div><div class="grad" style="background:${t === '--g-light' ? 'var(--g-light), var(--g-band)' : `var(${t})`}"></div><p style="margin-top:12px"><b style="font-weight:500">${n}</b> <span class="mono muted">${t}</span></p><p style="color:var(--tx-2);font-size:14px">${u}</p></div>`).join('');
+
+const TY = [
+  ['Display', '--t-display', 'var(--f-display)', 340, '36–68 px · 1.06', 'Un solo posgrado'],
+  ['Título 2', '--t-h2', 'var(--f-display)', 340, '30–46 px · 1.06', 'Educación avanzada'],
+  ['Título 3', '--t-h3', 'var(--f-ui)', 500, '19–22 px · 1.25', 'Maestría en Ciencias de la Educación'],
+  ['Entrada', '--t-lead', 'var(--f-ui)', 400, '18–20 px · 1.55', 'Obtén 3 grados y da el siguiente paso en tu desarrollo profesional.'],
+  ['Cuerpo', '--t-body', 'var(--f-ui)', 400, '17 px · 1.6', 'Horarios que te permiten equilibrar tu vida personal y laboral.'],
+  ['Pequeño', '--t-small', 'var(--f-ui)', 500, '14 px · 1.6', 'Posgrado integral'],
+  ['Dato', '--t-small', 'var(--f-mono)', 400, '14 px · Courier Prime', 'RVOE 2024116DCE']
+];
+document.getElementById('types').innerHTML = TY.map(([n, t, f, w, m, s]) => `<div class="type-row"><div><b style="font-weight:500">${n}</b><br><span class="mono">${m}</span></div><div style="font-family:${f};font-size:var(${t});font-weight:${w};line-height:1.1;${f.includes('display') ? 'letter-spacing:-0.02em' : ''}">${s}</div></div>`).join('');
+
+document.getElementById('spaces').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map(i => { const px = v(`--s-${i}`); return `<div class="space-row"><span class="mono muted">--s-${i}</span><span class="mono">${px}</span><i style="width:${px}"></i></div>`; }).join('');
+
+document.getElementById('radii').innerHTML = [['--r-tag', 'Etiqueta'], ['--r-ctl', 'Control'], ['--r-card', 'Tarjeta'], ['--r-panel', 'Panel']]
+  .map(([t, n]) => `<div style="border-radius:var(${t})"><span><b style="font-weight:500;font-size:14px">${n}</b><br><span class="mono muted">${esc(v(t))}</span></span></div>`).join('');
+
+const IC = ['lector', 'docente', 'graduation-cap', 'clock', 'laptop', 'medal', 'layers', 'book-open', 'presentation', 'lightbulb', 'search', 'globe', 'trending-up', 'briefcase-business', 'chart-no-axes-combined', 'arrow-right', 'facebook', 'instagram', 'message-circle', 'menu'];
+document.getElementById('icons').innerHTML = IC.map(n => `<div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>${n}</div>`).join('');
+document.querySelectorAll('svg[data-ill]').forEach(el => { el.innerHTML = ILL[el.dataset.ill]; });
+document.querySelectorAll('svg[data-i]').forEach(el => { el.setAttribute('aria-hidden', 'true'); el.innerHTML = I[el.dataset.i] || ''; });
+
+document.getElementById('play').addEventListener('click', () => {
+  document.querySelectorAll('.motion-demo .box').forEach((b, i) => { b.classList.remove('go'); void b.offsetWidth; b.style.animationDelay = (i * 60) + 'ms'; b.classList.add('go'); });
+});
+}
+</script>
+</body>
+</html>

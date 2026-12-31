@@ -1,0 +1,216 @@
+/* ==========================================================
+   Universidad Enigma · Sistema de diseño
+   Tokens + componentes compartidos por todas las páginas.
+   Dirección visual adaptada con "unslop" de Damir Sokolovsky
+   (@heydamir, CC BY 4.0).
+   ========================================================== */
+
+/* ---------- 1. Tokens ---------- */
+:root {
+  color-scheme: dark;
+
+  /* Rampa de grafito: el negro y blanco de la marca */
+  --c-0: #0b0b0c;       /* superficie más profunda */
+  --c-1: #111112;       /* fondo de página */
+  --c-2: #161617;       /* banda alterna */
+  --c-3: #1c1c1e;       /* tarjeta */
+  --c-4: #252527;       /* elevado: hover, campo activo */
+  --line: rgba(239, 239, 239, 0.09);   /* filete */
+  --line-2: rgba(239, 239, 239, 0.18); /* filete activo */
+
+  /* Texto: tres roles */
+  --tx: #efefef;        /* principal  · 16.3:1 sobre --c-1 */
+  --tx-2: #a8a8ad;      /* secundario ·  8.0:1 */
+  --tx-3: #8a8a90;      /* tenue      ·  5.4:1, solo meta */
+
+  /* Acento: el blanco papel de la marca, usado poco */
+  --paper: #f2f2f0;
+  --on-paper: #111112;
+
+  /* Gradientes suaves: solo cambios de tono dentro del grafito */
+  --g-band: linear-gradient(180deg, #141415 0%, #0e0e0f 100%);
+  --g-light: radial-gradient(110% 70% at 18% 0%, #232325 0%, rgba(35, 35, 37, 0) 62%);
+  --g-card: linear-gradient(180deg, #1d1d1f 0%, #161617 100%);
+
+  /* Tipografía */
+  --f-ui: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --f-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --f-mono: "Courier Prime", "Courier New", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --t-meta: 13px;
+  --t-small: 14px;
+  --t-body: 17px;
+  --t-lead: clamp(18px, 1.6vw, 20px);
+  --t-h3: clamp(19px, 1.7vw, 22px);
+  --t-h2: clamp(30px, 3.8vw, 46px);
+  --t-display: clamp(36px, 5.3vw, 68px);
+  --w-display: 340;
+
+  /* Espaciado: escala de 4 px */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px; --s-5: 20px;
+  --s-6: 24px; --s-7: 32px; --s-8: 40px; --s-9: 48px; --s-10: 64px;
+  --s-11: 80px; --s-12: 96px; --s-13: 128px;
+  --section: clamp(80px, 11vw, 128px);
+  --gutter: clamp(20px, 4vw, 32px);
+  --max: 1240px;
+
+  /* Radios: control, tarjeta, panel */
+  --r-tag: 6px;
+  --r-ctl: 10px;
+  --r-card: 16px;
+  --r-panel: 20px;
+
+  /* Movimiento: una sola curva */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --d-fast: 160ms;
+  --d-enter: 520ms;
+}
+
+/* ---------- 2. Base ---------- */
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--c-1);
+  color: var(--tx);
+  font: 400 var(--t-body)/1.6 var(--f-ui);
+  font-feature-settings: "ss01", "cv11";
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3, p { margin: 0; }
+h1, h2 { font-family: var(--f-display); font-weight: var(--w-display); letter-spacing: -0.025em; line-height: 1.06; text-wrap: balance; }
+h3 { font-size: var(--t-h3); font-weight: 500; line-height: 1.25; text-wrap: balance; }
+p { text-wrap: pretty; }
+::selection { background: var(--paper); color: var(--on-paper); }
+:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; border-radius: 4px; }
+
+.wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-block: var(--section); position: relative; }
+.band { background: var(--g-band); }
+.lit { background: var(--g-light), var(--g-band); }
+.lead { font-size: var(--t-lead); line-height: 1.55; color: var(--tx-2); max-width: 36rem; }
+.muted { color: var(--tx-3); }
+.mono { font-family: var(--f-mono); font-size: var(--t-small); letter-spacing: 0.01em; font-variant-numeric: tabular-nums; }
+.skip { position: absolute; left: -999px; top: 8px; z-index: 100; background: var(--paper); color: var(--on-paper); padding: 10px 16px; border-radius: var(--r-ctl); }
+.skip:focus { left: 8px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- 3. Firma: el nodo cuadrado del logotipo ---------- */
+.node {
+  display: inline-block; width: 8px; height: 8px; flex: none;
+  background: var(--paper); transform: rotate(45deg);
+}
+.node.off { background: transparent; box-shadow: inset 0 0 0 1.5px var(--tx-3); }
+.level { display: inline-flex; gap: 8px; align-items: center; }
+.kicker { display: inline-flex; align-items: center; gap: 12px; font-size: var(--t-small); color: var(--tx-2); font-weight: 500; }
+
+/* ---------- 4. Iconos (lucide, trazo 1.5) ---------- */
+.ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.ic-lg { width: 28px; height: 28px; }
+.badge {
+  /* contenedor de icono en rombo, eco del marco del logotipo */
+  width: 64px; height: 64px; display: grid; place-items: center; flex: none; position: relative; color: var(--tx);
+}
+.badge::before {
+  content: ""; position: absolute; inset: 9px; border: 1.5px solid var(--line-2); border-radius: 8px; transform: rotate(45deg);
+  transition: border-color var(--d-fast) var(--ease), background-color var(--d-fast) var(--ease);
+}
+.badge .ic { position: relative; }
+
+/* ---------- 5. Botones ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 48px; padding: 0 20px; border-radius: var(--r-ctl);
+  font: 500 16px/1 var(--f-ui); text-decoration: none; cursor: pointer; border: 0;
+  transition: background-color var(--d-fast) var(--ease), color var(--d-fast) var(--ease), border-color var(--d-fast) var(--ease), transform var(--d-fast) var(--ease);
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--paper); color: var(--on-paper); }
+.btn-primary:hover { background: #ffffff; }
+.btn-primary .ic { transition: transform var(--d-fast) var(--ease); }
+.btn-primary:hover .ic { transform: translateX(3px); }
+.btn-ghost { background: var(--c-3); color: var(--tx); box-shadow: inset 0 0 0 1px var(--line-2), inset 0 1px 0 rgba(255,255,255,0.06); }
+.btn-ghost:hover { background: var(--c-4); }
+.btn-sm { min-height: 40px; padding: 0 16px; font-size: 15px; }
+
+/* ---------- 6. Cabecera ---------- */
+.top {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(17, 17, 18, 0);
+  border-bottom: 1px solid transparent;
+  transition: background-color var(--d-fast) var(--ease), border-color var(--d-fast) var(--ease);
+}
+.top.scrolled { background: rgba(14, 14, 15, 0.94); border-color: var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 24px; min-height: 72px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; margin-right: auto; }
+.brand img.mk { width: 36px; height: 36px; }
+.brand img.wm { height: 26px; width: auto; }
+.nav { display: flex; align-items: center; gap: 4px; }
+.nav a:not(.btn) { padding: 10px 12px; border-radius: 8px; text-decoration: none; color: var(--tx-2); font-size: 15px; font-weight: 500; transition: color var(--d-fast) var(--ease), background-color var(--d-fast) var(--ease); }
+.nav a:not(.btn):hover { color: var(--tx); background: var(--c-3); }
+.nav .btn { margin-left: 12px; }
+.menu-btn { display: none; width: 44px; height: 44px; border-radius: var(--r-ctl); background: var(--c-3); color: var(--tx); border: 0; box-shadow: inset 0 0 0 1px var(--line-2); cursor: pointer; place-items: center; }
+
+@media (max-width: 860px) {
+  .menu-btn { display: grid; }
+  .nav {
+    position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 2px;
+    padding: 8px var(--gutter) 20px; background: var(--c-0); border-bottom: 1px solid var(--line);
+    opacity: 0; transform: translateY(-6px); pointer-events: none; visibility: hidden;
+    transition: opacity var(--d-fast) var(--ease), transform var(--d-fast) var(--ease), visibility 0s linear var(--d-fast);
+  }
+  .nav.open { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition-delay: 0s; }
+  .nav a:not(.btn) { padding: 12px; font-size: 17px; }
+  .nav .btn { margin: 8px 0 0; }
+  .brand img.wm { height: 22px; }
+}
+
+/* ---------- 7. Tarjeta de programa: la ilustración manda ---------- */
+.prog {
+  position: relative; display: flex; flex-direction: column;
+  padding: 8px; border-radius: var(--r-card);
+  background: var(--g-card); box-shadow: inset 0 0 0 1px var(--line), inset 0 1px 0 rgba(255,255,255,0.05);
+  transition: box-shadow var(--d-fast) var(--ease);
+}
+.prog:hover { box-shadow: inset 0 0 0 1px var(--line-2), inset 0 1px 0 rgba(255,255,255,0.07); }
+.prog .art {
+  --art: #141415;
+  flex: 1; min-height: 216px; display: grid; place-items: center; padding: 24px 20px;
+  border-radius: 8px; background: var(--art); box-shadow: inset 0 0 0 1px var(--line);
+}
+.ill {
+  width: min(100%, 288px); height: auto; overflow: visible;
+  fill: none; stroke: var(--tx); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round;
+  transition: transform 320ms var(--ease);
+}
+.prog:hover .ill { transform: translateY(-4px); }
+.ill .m { fill: var(--art, #141415); }
+.ill .s { stroke: var(--tx-3); }
+.ill .h { stroke-width: 6; }
+.ill .dash { stroke: var(--tx-3); stroke-dasharray: 5 8; }
+.prog .body { display: flex; flex-direction: column; gap: 8px; padding: 16px 12px 4px; }
+.prog .meta { display: flex; align-items: center; gap: 12px; font-family: var(--f-display); font-size: 15px; color: var(--tx-2); font-weight: 400; }
+.prog h4 { margin: 0; font-family: var(--f-display); font-size: 20px; font-weight: 400; letter-spacing: -0.01em; line-height: 1.25; color: var(--tx); text-wrap: balance; }
+.prog .foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--line); }
+.prog .foot a { font-family: var(--f-display); font-size: 15px; font-weight: 400; color: var(--tx-2); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; transition: color var(--d-fast) var(--ease); }
+.prog .foot a .ic { width: 16px; height: 16px; }
+.prog .foot a:hover { color: var(--tx); }
+
+/* Trazo que se dibuja cada vez que entra en pantalla (lo anima el script con Web Animations) */
+.js .ill [pathLength] { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.js .ill .dash { opacity: 0; }
+
+/* ---------- 8. Revelado al desplazarse ---------- */
+.js [data-r] { opacity: 0; transform: translateY(12px); transition: opacity var(--d-enter) var(--ease), transform var(--d-enter) var(--ease); transition-delay: calc(var(--i, 0) * 60ms); }
+.js [data-r].in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; transition-delay: 0s !important; }
+  .js [data-r] { opacity: 1; transform: none; }
+  .js .ill [pathLength] { stroke-dashoffset: 0 !important; }
+  .js .ill .dash { opacity: 1 !important; }
+}
